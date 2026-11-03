@@ -1,13 +1,3 @@
-/* ─ Navigation ─ */
-export const NAV = [
-  { label: "Inicio", path: "/" },
-  { label: "Sobre mí", path: "/about" },
-  { label: "Habilidades", path: "/skills" },
-  { label: "Experiencia", path: "/experience" },
-  { label: "Proyectos", path: "/projects" },
-  { label: "Contacto", path: "/contact" },
-];
-
 /* ─ Skills ─ */
 export const SKILLS: { label: string; items: string[] }[] = [
   {
@@ -17,11 +7,9 @@ export const SKILLS: { label: string; items: string[] }[] = [
       "JavaScript",
       "TypeScript",
       "C#",
-      "Visual Basic",
       "Python",
       "Dart",
       "Rust",
-      "GDScript",
       "SQL",
       "CSS",
       "HTML5",
@@ -34,12 +22,10 @@ export const SKILLS: { label: string; items: string[] }[] = [
       "Next.js",
       "Vue.js",
       "Angular",
-      "Quasar",
       "Vite",
       "Tailwind CSS",
       "shadcn/ui",
       "Bootstrap",
-      "Vuetify",
       "Material UI",
     ],
   },
@@ -52,73 +38,49 @@ export const SKILLS: { label: string; items: string[] }[] = [
       ".NET",
       "FastAPI",
       "Socket.IO",
-      "Passport",
       "JWT / OAuth 2.0",
-      "BullMQ",
     ],
   },
   {
     label: "Móvil & Escritorio",
     items: [
       "Flutter",
-      "Riverpod",
       "Ionic",
       "PWA",
       "Tauri",
-      "Godot",
-      "Phaser",
-      "Three.js",
     ],
   },
   {
     label: "Librerías Frontend",
     items: [
       "TanStack Query",
-      "TanStack Table",
       "Zustand",
       "React Hook Form",
       "Zod",
       "Recharts",
-      "ECharts",
-      "ApexCharts",
-      "Chart.js",
-      "Leaflet",
-      "Mapbox",
       "Framer Motion",
-      "i18next",
     ],
   },
   {
     label: "Bases de datos & ORMs",
     items: [
       "MySQL",
-      "MariaDB",
       "SQL Server",
       "PostgreSQL",
       "MongoDB",
       "SQLite",
-      "Firebird",
       "Redis",
-      "Sequelize",
       "Prisma",
-      "Mongoose",
-      "TypeORM",
-    ],
-  },
-  {
-    label: "Control de versiones",
-    items: [
-      "GitHub",
-      "GitLab",
     ],
   },
   {
     label: "Dev Tools",
     items: [
       "Git",
+      "GitHub",
+      "GitLab",
       "Docker",
       "Docker Compose",
-      "Postman",
       "VS Code",
       "Linux / Bash",
     ],
@@ -127,28 +89,12 @@ export const SKILLS: { label: string; items: string[] }[] = [
     label: "Servicios & Integraciones",
     items: [
       "Firebase / FCM",
-      "Cloudinary",
       "Stripe",
       "AWS S3",
       "Google Cloud",
-      "Vertex AI",
       "Gemini",
       "OpenAI",
       "Claude API",
-      "WhatsApp (Baileys)",
-      "Nodemailer / SMTP",
-    ],
-  },
-  {
-    label: "Reportes & Documentos",
-    items: [
-      "ExcelJS",
-      "SheetJS",
-      "PhpSpreadsheet",
-      "jsPDF",
-      "PDFKit",
-      "Dompdf",
-      "Puppeteer",
     ],
   },
   {
@@ -165,33 +111,23 @@ export const SKILLS: { label: string; items: string[] }[] = [
     items: [
       "GitHub Actions",
       "Vercel",
-      "Hostinger",
-      "IIS",
-      "cPanel",
-      "PM2",
       "Nginx",
-      "SSH",
       "REST APIs",
       "WebSockets",
       "Swagger / OpenAPI",
-      "GitHub Webhooks",
     ],
   },
   {
-    label: "Diseño & Marketing",
+    label: "Diseño",
     items: [
       "Photoshop",
       "Figma",
-      "Diseño Gráfico",
       "UI / UX",
-      "Marketing Digital",
-      "SEO",
     ],
   },
   {
     label: "Habilidades",
     items: [
-      "Soporte Técnico",
       "Liderazgo de Equipos",
       "Gestión de Proyectos",
       "Análisis de Requerimientos",
@@ -217,40 +153,27 @@ export const SKILL_USAGE: Record<string, number> = {
   "Express": 21,
   "Vite": 20,
   "JWT / OAuth 2.0": 20,
-  "Nodemailer / SMTP": 19,
   "SQL": 18,
   "Zod": 17,
   "ESLint": 17,
-  "Cloudinary": 13,
-  "SheetJS": 13,
   "shadcn/ui": 12,
   "Zustand": 12,
   "React Hook Form": 11,
-  "Sequelize": 11,
   "Jest": 11,
   "Prettier": 11,
   "Python": 9,
   "Recharts": 9,
   "MySQL": 9,
   "WebSockets": 9,
-  "ECharts": 8,
   "PostgreSQL": 8,
-  "ExcelJS": 8,
   "Swagger / OpenAPI": 8,
   "NestJS": 7,
   "Socket.IO": 7,
-  "jsPDF": 7,
   "Next.js": 6,
-  "Passport": 6,
   "TanStack Query": 6,
   "Framer Motion": 6,
-  "i18next": 6,
   "MongoDB": 6,
   "Prisma": 6,
-  "Mongoose": 6,
-  "TanStack Table": 5,
-  "ApexCharts": 5,
-  "Puppeteer": 5,
   "Vitest": 5,
   "Docker": 5,
   "Docker Compose": 5,
@@ -263,37 +186,18 @@ export const SKILL_USAGE: Record<string, number> = {
   "Rust": 3,
   "Angular": 3,
   "FastAPI": 3,
-  "BullMQ": 3,
   "PWA": 3,
   "SQLite": 3,
   "Gemini": 3,
   "Dart": 2,
   "Flutter": 2,
   "Tauri": 2,
-  "Chart.js": 2,
-  "Leaflet": 2,
-  "Mapbox": 2,
   "SQL Server": 2,
   "Firebase / FCM": 2,
   "Stripe": 2,
   "OpenAI": 2,
-  "PhpSpreadsheet": 2,
-  "PDFKit": 2,
-  "Dompdf": 2,
-  "GDScript": 1,
-  "Quasar": 1,
-  "Vuetify": 1,
-  "Riverpod": 1,
-  "Godot": 1,
-  "Phaser": 1,
-  "Three.js": 1,
-  "MariaDB": 1,
-  "Firebird": 1,
-  "TypeORM": 1,
   "AWS S3": 1,
-  "Vertex AI": 1,
   "Claude API": 1,
-  "WhatsApp (Baileys)": 1,
 };
 
 /* ─ Experience ─ */
@@ -408,6 +312,93 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
 ];
 
+/* ─ Stats (calculadas a partir de los datos, no se editan a mano) ─ */
+const MONTHS_ES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+
+/** "Ago 2026" → Date. */
+const parseMonth = (s: string) => {
+  const [m, y] = s.trim().split(" ");
+  return new Date(Number(y), MONTHS_ES.indexOf(m), 1);
+};
+
+/** Años completos desde el primer empleo registrado en EXPERIENCE. */
+export const YEARS_EXPERIENCE = Math.floor(
+  (Date.now() - Math.min(...EXPERIENCE.map((e) => parseMonth(e.date.split("–")[0]).getTime()))) /
+    (365.25 * 24 * 60 * 60 * 1000)
+);
+
+/** Tecnologías distintas en SKILLS (sin contar habilidades blandas). */
+export const TECH_COUNT = new Set(
+  SKILLS.filter((s) => s.label !== "Habilidades").flatMap((s) => s.items)
+).size;
+
+/* ─ Contacto & disponibilidad ─ */
+export const SITE_URL = "https://asanchez.arcandevs.com";
+
+export const CONTACT = {
+  email: "alex_180796@hotmail.com",
+  phone: "938 128 0515",
+  whatsapp: "https://wa.me/529381280515",
+  github: "https://github.com/asanchezx96",
+  linkedin: "https://www.linkedin.com/in/asanchezx96/",
+  /** Muestra la insignia "Disponible para freelance" en el perfil. */
+  available: true,
+};
+
+/* ─ Certificaciones ─ */
+// TODO: datos de ejemplo, reemplazar por certificaciones reales.
+export interface CertificationItem {
+  id: number;
+  name: string;
+  issuer: string;
+  date: string;
+  url?: string;
+}
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  { id: 1, name: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", date: "2025" },
+  { id: 2, name: "Meta Front-End Developer", issuer: "Coursera", date: "2024" },
+  { id: 3, name: "Scrum Fundamentals Certified", issuer: "SCRUMstudy", date: "2023" },
+  { id: 4, name: "MongoDB Node.js Developer Path", issuer: "MongoDB University", date: "2023" },
+];
+
+/* ─ Testimonios ─ */
+// TODO: datos de ejemplo, reemplazar por testimonios reales (con permiso del autor).
+export interface TestimonialItem {
+  id: number;
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
+}
+
+export const TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: 1,
+    quote:
+      "Entregó el sitio en tiempo, bilingüe y con un diseño que refleja muy bien a la empresa. La comunicación fue clara durante todo el proyecto.",
+    author: "Nombre Apellido",
+    role: "Director General",
+    company: "MOVA Energía",
+  },
+  {
+    id: 2,
+    quote:
+      "Alexis entiende el negocio antes de escribir código. El Databoard nos dio visibilidad de indicadores que antes armábamos a mano en Excel.",
+    author: "Nombre Apellido",
+    role: "Gerente de Operaciones",
+    company: "HCO Consultoría y Servicios",
+  },
+  {
+    id: 3,
+    quote:
+      "Lideró al equipo de desarrollo con orden y buena documentación; los sistemas que construyó siguen operando en campo.",
+    author: "Nombre Apellido",
+    role: "Coordinador de Proyectos",
+    company: "LarissaMX",
+  },
+];
+
 /* ─ Projects ─ */
 export interface RepoLink {
   label: string;
@@ -446,21 +437,9 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "MMORPG en desarrollo con mundo persistente, sistema de combate en tiempo real, economía de jugadores y narrativa expansiva. Arquitectura distribuida con servidor de juego dedicado y cliente web/desktop.",
     tech: ["TypeScript", "React", "C#", ".NET", "MySQL", "WebSockets"],
-    repos: [
-      {
-        label: "arcan-client",
-        url: "https://github.com/asanchezx96/arcan-client",
-      },
-      {
-        label: "arcan-server",
-        url: "https://github.com/asanchezx96/arcan-server",
-      },
-      {
-        label: "arcan-shared",
-        url: "https://github.com/asanchezx96/arcan-shared",
-      },
-    ],
-  },  {
+    repos: [],
+  },
+  {
     id: 2,
     name: "StrikePoint",
     folder: "strikepoint",
@@ -470,16 +449,7 @@ export const PROJECTS: ProjectItem[] = [
       "Juego táctico multijugador por turnos ambientado en Necrosis Evolutiva: escuadras de operativos A.S.T.R.A. (soldado, antimotín, bombero y médico) que combinan sus habilidades para sobrevivir a hordas y dimensiones hostiles. El servidor es autoritativo: valida cada movimiento y disparo, y los clientes solo reproducen el estado del juego en tiempo real.",
     tech: ["React", "Phaser", "Node.js", "Socket.IO", "TypeScript", "MySQL"],
     url: "https://game.arcandevs.com",
-    repos: [
-      {
-        label: "strike-point-frontend",
-        url: "https://github.com/asanchezx96/strike-point-frontend",
-      },
-      {
-        label: "strike-point-backend",
-        url: "https://github.com/asanchezx96/strike-point-backend",
-      },
-    ],
+    repos: [],
   },
   {
     id: 3,
@@ -491,21 +461,9 @@ export const PROJECTS: ProjectItem[] = [
       "Agente para Windows, macOS y Linux que vigila las carpetas que elijas y guarda copias con fecha de lo que cambia, para abrirlas o recuperarlas desde otra computadora. Detecta repositorios Git, muestra la actividad en tiempo real y permite restaurar un proyecto exactamente como lo dejaste, ya sean documentos, diseños, fotos o código.",
     tech: ["Vue.js", "TypeScript", "C#", ".NET", "SQL Server", "WebSockets"],
     url: "https://guardian.arcandevs.com",
-    repos: [
-      {
-        label: "guardspace-web",
-        url: "https://github.com/asanchezx96/guardspace-web",
-      },
-      {
-        label: "guardspace-api",
-        url: "https://github.com/asanchezx96/guardspace-api",
-      },
-      {
-        label: "guardspace-mobile",
-        url: "https://github.com/asanchezx96/guardspace-mobile",
-      },
-    ],
-  },  {
+    repos: [],
+  },
+  {
     id: 4,
     name: "IA Agent Console",
     folder: "ia-agent-console",
@@ -514,18 +472,14 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Herramienta de escritorio/web que centraliza la gestión de credenciales de Google Cloud Platform (GCP) sin necesidad de usar la terminal. Permite autenticarse con cuentas de GCP, seleccionar proyectos, gestionar service accounts, generar tokens y ejecutar operaciones directamente desde una interfaz gráfica intuitiva — eliminando la fricción del flujo de trabajo con gcloud CLI en el día a día.",
     tech: ["React", "TypeScript", "Python", "FastAPI", "GCP", "OAuth 2.0"],
-    url: "https://github.com/asanchezx96/ia.agent.console",
     repos: [
       {
         label: "ia.agent.console",
         url: "https://github.com/asanchezx96/ia.agent.console",
       },
-      {
-        label: "ia-agent-core",
-        url: "https://github.com/asanchezx96/ia-agent-core",
-      },
     ],
-  },  {
+  },
+  {
     id: 6,
     name: "SavEnv",
     folder: "savenv",
@@ -542,15 +496,9 @@ export const PROJECTS: ProjectItem[] = [
       "AES-256",
     ],
     url: "https://savenv.arcandevs.com",
-    repos: [
-      { label: "savenv-web", url: "https://github.com/asanchezx96/savenv-web" },
-      { label: "savenv-api", url: "https://github.com/asanchezx96/savenv-api" },
-      {
-        label: "savenv-reports",
-        url: "https://github.com/asanchezx96/savenv-reports",
-      },
-    ],
-  },  {
+    repos: [],
+  },
+  {
     id: 8,
     name: "Taskflow",
     folder: "taskflow",
@@ -560,13 +508,9 @@ export const PROJECTS: ProjectItem[] = [
       "Plataforma de gestión de tareas y flujos de trabajo orientada a equipos de desarrollo y negocios.",
     tech: ["React", "TypeScript", "Node.js", "MySQL"],
     url: "https://taskflow.arcandevs.com",
-    repos: [
-      {
-        label: "taskflow-web",
-        url: "https://github.com/asanchezx96/taskflow-web",
-      }
-    ],
-  },  {
+    repos: [],
+  },
+  {
     id: 9,
     name: "Schema Migrates",
     folder: "schema-migrates",
@@ -578,11 +522,12 @@ export const PROJECTS: ProjectItem[] = [
     url: "https://www.npmjs.com/package/schema-migrates",
     repos: [
       {
-        label: "schema-migrates",
+        label: "npm · schema-migrates",
         url: "https://www.npmjs.com/package/schema-migrates",
       }
     ],
-  },  {
+  },
+  {
     id: 11,
     name: "Event Assist",
     folder: "event-assist",
@@ -592,16 +537,7 @@ export const PROJECTS: ProjectItem[] = [
       "Plataforma para crear y gestionar eventos sociales (bodas, XV años, cumpleaños, galas): invitaciones digitales con cuenta regresiva, mapa, itinerario y confirmación de asistencia (RSVP), envío masivo y personalizado por WhatsApp, y tarjetas imprimibles con código QR en distintos tamaños de imprenta. Incluye editor de diseño con vista previa en vivo, constructor libre por bloques y control de invitados, pases y mesas.",
     tech: ["React", "TypeScript", "Node.js", "MariaDB", "Express", "Tailwind CSS", "Sequelize"],
     url: "https://event-os.arcandevs.com/login",
-    repos: [
-      {
-        label: "eventassist-frontend",
-        url: "https://github.com/asanchezx96/eventassist-frontend",
-      },
-      {
-        label: "eventassist.backend",
-        url: "https://github.com/asanchezx96/eventassist.backend",
-      },
-    ],
+    repos: [],
   },
   /* Freelance */
   {
@@ -616,7 +552,8 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["React", "TypeScript", "Tailwind CSS", "Vite", "React Router", "i18next"],
     url: "https://movaenergia.com/",
     repos: [],
-  },  {
+  },
+  {
     id: 13,
     name: "HCO Suite",
     folder: "hco-suite",
@@ -627,7 +564,8 @@ export const PROJECTS: ProjectItem[] = [
       "Punto de entrada único para los sistemas de HCO: inicio de sesión centralizado (SSO) con tokens JWT RS256, sesión global con cierre en cascada, roles por sistema y matriz de permisos por módulo y acción. Administra usuarios, su alcance por empresa, contrato y proyecto, y el registro de las aplicaciones satélite (Databoard, GRISK), que validan el acceso con un paquete cliente propio. En desarrollo, aún no está en producción.",
     tech: ["Angular", "TypeScript", "Node.js", "MySQL", "Express", "Bootstrap", "Sequelize", "JWT"],
     repos: [],
-  },  {
+  },
+  {
     id: 7,
     name: "HCO Databoard",
     folder: "hco-databoard",
@@ -638,17 +576,9 @@ export const PROJECTS: ProjectItem[] = [
       "Dashboard empresarial para HCO Consultoría y Servicios: visualización de KPIs en tiempo real, gestión de reportes, análisis de datos operativos y panel administrativo centralizado.",
     tech: ["React", "JavaScript", "C#", "MySQL"],
     url: "https://hco-databoard.com/",
-    repos: [
-      {
-        label: "hco-databoard",
-        url: "https://github.com/asanchezx96/hco-databoard",
-      },
-      {
-        label: "hco-databoard-api",
-        url: "https://github.com/asanchezx96/hco-databoard-api",
-      },
-    ],
-  },  {
+    repos: [],
+  },
+  {
     id: 5,
     name: "IntPro RH",
     folder: "intpro-rh",
@@ -659,20 +589,7 @@ export const PROJECTS: ProjectItem[] = [
       "Sistema integral de gestión de recursos humanos: nómina, control de asistencia, expedientes digitales, evaluaciones de desempeño y reportes gerenciales en tiempo real.",
     tech: ["React", "C#", ".NET", "SQL Server", "TypeScript"],
     url: "https://test-intpro.arcandevs.com",
-    repos: [
-      {
-        label: "intpro-rh-web",
-        url: "https://github.com/asanchezx96/intpro-rh-web",
-      },
-      {
-        label: "intpro-rh-api",
-        url: "https://github.com/asanchezx96/intpro-rh-api",
-      },
-      {
-        label: "intpro-rh-mobile",
-        url: "https://github.com/asanchezx96/intpro-rh-mobile",
-      },
-    ],
+    repos: [],
   },
   /* Empresariales */
   {

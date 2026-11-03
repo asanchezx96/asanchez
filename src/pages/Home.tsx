@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
-import { Mail, MapPin, Github, Linkedin, ExternalLink, GitBranch, ChevronRight, ChevronLeft, Cpu, Code2, Briefcase, X, Sun, Moon, Languages } from "lucide-react";
-import { FEATURED_SKILLS, SKILL_USAGE, type ProjectItem } from "@/data/portfolio";
+import { useState, useEffect, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useSearchParams } from "react-router-dom";
+import { Mail, MapPin, Github, Linkedin, ExternalLink, GitBranch, ChevronRight, ChevronLeft, Cpu, Code2, Briefcase, X, Sun, Moon, Languages, MessageCircle, Phone, Award, Quote, Send } from "lucide-react";
+import { CERTIFICATIONS, CONTACT, FEATURED_SKILLS, SKILL_USAGE, TECH_COUNT, YEARS_EXPERIENCE, type ProjectItem } from "@/data/portfolio";
 import { usePortfolio } from "@/data/i18n";
 import { useTheme } from "@/stores/useTheme";
 import { useLang } from "@/stores/useLang";
-import img from "../assets/yo.png";
+import img from "../assets/yo.webp";
 
 const _projImages = import.meta.glob(
   "../assets/projects/**/*.{png,jpg,jpeg,webp,gif,svg}",
@@ -15,7 +16,7 @@ function getProjectImages(folder: string): string[] {
   if (!folder) return [];
   return Object.entries(_projImages)
     .filter(([path]) => path.includes(`/projects/${folder}/`))
-    .map(([, mod]) => (mod as any).default as string);
+    .map(([, mod]) => mod.default);
 }
 
 function ProjectDetailPane({ project }: { project: ProjectItem }) {
@@ -53,20 +54,26 @@ function ProjectDetailPane({ project }: { project: ProjectItem }) {
           {images.length > 0 && (
             <div className="shrink min-h-0 flex flex-col gap-2 mt-1 mb-4">
               <div
+                role="button"
+                tabIndex={0}
+                aria-label={t.openImage}
                 className="w-full shrink min-h-0 max-h-[260px] md:max-h-[300px] xl:max-h-[380px] bg-panel border border-line rounded-md relative flex items-center justify-center p-2 group overflow-hidden cursor-pointer"
                 onClick={() => setIsFullscreen(true)}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setIsFullscreen(true); } }}
               >
-                 <img src={images[imgIdx]} alt={project.name} className="max-w-full max-h-full object-contain group-hover:opacity-80 transition-opacity" />
+                 <img src={images[imgIdx]} alt={`${project.name} — ${imgIdx + 1}/${images.length}`} decoding="async" className="max-w-full max-h-full object-contain group-hover:opacity-80 transition-opacity" />
 
                  {images.length > 1 && (
                    <>
                      <button
+                       aria-label={t.prevImage}
                        onClick={(e) => { e.stopPropagation(); setImgIdx((i) => (i - 1 + images.length) % images.length); }}
                        className="absolute left-3 top-1/2 -translate-y-1/2 bg-surface/90 p-1.5 border border-line text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity hover:border-brand"
                      >
                        <ChevronLeft size={16} />
                      </button>
                      <button
+                       aria-label={t.nextImage}
                        onClick={(e) => { e.stopPropagation(); setImgIdx((i) => (i + 1) % images.length); }}
                        className="absolute right-3 top-1/2 -translate-y-1/2 bg-surface/90 p-1.5 border border-line text-ink lg:opacity-0 group-hover:opacity-100 transition-opacity hover:border-brand"
                      >
@@ -85,6 +92,8 @@ function ProjectDetailPane({ project }: { project: ProjectItem }) {
                     {images.map((_, i) => (
                       <button
                         key={i}
+                        aria-label={`${t.goToImage} ${i + 1}`}
+                        aria-current={imgIdx === i}
                         onClick={() => setImgIdx(i)}
                         className={`w-1.5 h-1.5 border transition-colors ${imgIdx === i ? 'bg-brand border-brand' : 'bg-transparent border-line-2 hover:border-ink-3'}`}
                       />
@@ -137,10 +146,15 @@ function ProjectDetailPane({ project }: { project: ProjectItem }) {
       {/* FULLSCREEN LIGHTBOX */}
       {isFullscreen && images.length > 0 && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={project.name}
           className="fixed inset-0 z-50 bg-overlay/90 flex items-center justify-center p-4 md:p-12 animate-in fade-in duration-200 backdrop-blur-sm"
           onClick={() => setIsFullscreen(false)}
         >
           <button
+            autoFocus
+            aria-label={t.closeImage}
             className="absolute top-3 right-3 md:top-6 md:right-6 text-white/60 hover:text-white transition-colors p-2"
             onClick={() => setIsFullscreen(false)}
           >
@@ -149,7 +163,7 @@ function ProjectDetailPane({ project }: { project: ProjectItem }) {
 
           <img
             src={images[imgIdx]}
-            alt={project.name}
+            alt={`${project.name} — ${imgIdx + 1}/${images.length}`}
             className="max-w-full max-h-full object-contain border border-white/10 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           />
@@ -157,12 +171,14 @@ function ProjectDetailPane({ project }: { project: ProjectItem }) {
           {images.length > 1 && (
             <>
               <button
+                aria-label={t.prevImage}
                 onClick={(e) => { e.stopPropagation(); setImgIdx((i) => (i - 1 + images.length) % images.length); }}
                 className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 bg-black/60 p-2 md:p-3 border border-white/15 text-white/70 hover:text-white hover:border-brand transition-colors"
               >
                 <ChevronLeft size={24} />
               </button>
               <button
+                aria-label={t.nextImage}
                 onClick={(e) => { e.stopPropagation(); setImgIdx((i) => (i + 1) % images.length); }}
                 className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 bg-black/60 p-2 md:p-3 border border-white/15 text-white/70 hover:text-white hover:border-brand transition-colors"
               >
@@ -191,19 +207,43 @@ const topLink = "flex items-center gap-2 text-[10px] font-mono uppercase trackin
 const topIcon = "text-ink-3 group-hover:text-brand transition-colors";
 const toggleBtn = "flex items-center gap-1.5 h-7 px-2.5 border border-line rounded-md text-[10px] font-mono uppercase tracking-widest text-ink-2 hover:text-ink hover:border-brand transition-colors";
 
+const TAB_IDS = ["experience", "projects", "skills", "contact"] as const;
+type TabId = (typeof TAB_IDS)[number];
+
 export default function Home() {
-  const { t, lang, experience, projects, categories, skills, skillText } = usePortfolio();
+  const { t, lang, experience, projects, categories, skills, skillText, testimonials } = usePortfolio();
   const { dark, toggle: toggleTheme } = useTheme();
   const toggleLang = useLang((s) => s.toggle);
-  const [activeTab, setActiveTab] = useState("experience");
-  const [activeProjectId, setActiveProjectId] = useState(projects[0].id);
-  const activeProject = projects.find(p => p.id === activeProjectId) ?? projects[0];
 
-  const tabs = [
+  // Pestaña y proyecto viven en la URL (#/?tab=projects&p=guardian) para poder compartir el enlace.
+  const [params, setParams] = useSearchParams();
+  const tabParam = params.get("tab") as TabId | null;
+  const projectParam = params.get("p");
+  const activeTab: TabId = tabParam && TAB_IDS.includes(tabParam) ? tabParam : projectParam ? "projects" : "experience";
+  const activeProject = projects.find(p => p.folder === projectParam) ?? projects[0];
+
+  const setActiveTab = (tab: TabId) =>
+    setParams(prev => { prev.set("tab", tab); if (tab !== "projects") prev.delete("p"); return prev; }, { replace: true });
+  const setActiveProject = (p: ProjectItem) =>
+    setParams(prev => { prev.set("tab", "projects"); if (p.folder) prev.set("p", p.folder); return prev; }, { replace: true });
+
+  const tabs: { id: TabId; label: string; icon: JSX.Element }[] = [
     { id: "experience", label: t.tabExperience, icon: <Briefcase size={14} /> },
     { id: "projects", label: t.tabProjects, icon: <Code2 size={14} /> },
     { id: "skills", label: t.tabStack, icon: <Cpu size={14} /> },
+    { id: "contact", label: t.tabContact, icon: <Send size={14} /> },
   ];
+
+  // Flechas izquierda/derecha para moverse entre pestañas (patrón WAI-ARIA tabs).
+  const onTabKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const dir = e.key === "ArrowRight" ? 1 : -1;
+    const next = tabs[(tabs.findIndex(x => x.id === activeTab) + dir + tabs.length) % tabs.length].id;
+    setActiveTab(next);
+    document.getElementById(`tab-${next}`)?.focus();
+  };
+
+  const whatsappUrl = `${CONTACT.whatsapp}?text=${encodeURIComponent(t.whatsappMsg)}`;
 
   return (
     <div className="min-h-[100dvh] md:h-screen w-full bg-base text-ink-2 font-sans flex flex-col md:overflow-hidden">
@@ -211,13 +251,16 @@ export default function Home() {
       {/* Topbar (Contact Links + toggles) */}
       <header className="h-11 border-b border-line bg-surface flex items-center justify-between gap-3 px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-4 md:gap-6">
-          <a href="mailto:alex_180796@hotmail.com" className={topLink}>
-            <Mail size={14} className={topIcon} /> <span className="hidden lg:inline">alex_180796</span>
+          <a href={`mailto:${CONTACT.email}`} className={topLink} aria-label={t.contactEmail}>
+            <Mail size={14} className={topIcon} /> <span className="hidden lg:inline">{CONTACT.email.split("@")[0]}</span>
           </a>
-          <a href="https://github.com/asanchezx96" target="_blank" rel="noreferrer" className={topLink}>
+          <a href={whatsappUrl} target="_blank" rel="noreferrer" className={topLink} aria-label={t.contactWhatsapp}>
+            <MessageCircle size={14} className={topIcon} /> <span className="hidden lg:inline">{CONTACT.phone}</span>
+          </a>
+          <a href={CONTACT.github} target="_blank" rel="noreferrer" className={topLink} aria-label="GitHub">
             <Github size={14} className={topIcon} /> <span className="hidden lg:inline">asanchezx96</span>
           </a>
-          <a href="https://www.linkedin.com/in/asanchezx96/" target="_blank" rel="noreferrer" className={topLink}>
+          <a href={CONTACT.linkedin} target="_blank" rel="noreferrer" className={topLink} aria-label="LinkedIn">
             <Linkedin size={14} className={topIcon} /> <span className="hidden lg:inline">asanchezx96</span>
           </a>
         </div>
@@ -268,11 +311,28 @@ export default function Home() {
               <p className="text-ink-2 text-xs md:text-[11px] leading-relaxed md:line-clamp-4">
                 {t.bio}
               </p>
+              {CONTACT.available && (
+                <div className="flex items-center justify-between gap-3 mt-1">
+                  <span className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-ink-2">
+                    <span className="relative flex w-2 h-2">
+                      <span className="absolute inset-0 rounded-full bg-emerald-500 opacity-60 animate-ping" />
+                      <span className="relative w-2 h-2 rounded-full bg-emerald-500" />
+                    </span>
+                    {t.available}
+                  </span>
+                  <button
+                    onClick={() => setActiveTab("contact")}
+                    className="shrink-0 text-[10px] font-mono uppercase tracking-widest text-brand border border-brand/40 hover:bg-brand/10 rounded-md px-2.5 py-1 transition-colors"
+                  >
+                    {t.hireMe}
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="flex items-center justify-between pt-4 md:pt-5 md:mt-auto border-t border-line shrink-0">
               <div>
-                <div className="text-ink font-mono text-lg">6+</div>
+                <div className="text-ink font-mono text-lg">{YEARS_EXPERIENCE}+</div>
                 <div className="text-[8px] text-ink-3 uppercase tracking-widest mt-1">{t.statYears}</div>
               </div>
               <div>
@@ -280,7 +340,7 @@ export default function Home() {
                 <div className="text-[8px] text-ink-3 uppercase tracking-widest mt-1">{t.statCompanies}</div>
               </div>
               <div>
-                <div className="text-ink font-mono text-lg">10+</div>
+                <div className="text-ink font-mono text-lg">{TECH_COUNT}</div>
                 <div className="text-[8px] text-ink-3 uppercase tracking-widest mt-1">{t.statTechs}</div>
               </div>
             </div>
@@ -291,12 +351,22 @@ export default function Home() {
         <main className="flex-1 flex flex-col md:overflow-hidden bg-base">
 
           {/* Horizontal Tabs */}
-          <nav className="sticky top-0 z-30 md:static h-12 border-b border-line bg-surface/95 backdrop-blur md:bg-surface flex items-center shrink-0 px-1 md:px-4 overflow-x-auto no-scrollbar">
+          <div
+            role="tablist"
+            aria-label="Secciones"
+            onKeyDown={onTabKeyDown}
+            className="sticky top-0 z-30 md:static h-12 border-b border-line bg-surface/95 backdrop-blur md:bg-surface flex items-center shrink-0 px-1 md:px-4 overflow-x-auto no-scrollbar"
+          >
             {tabs.map(tab => {
               const isActive = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
+                  id={`tab-${tab.id}`}
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`panel-${tab.id}`}
+                  tabIndex={isActive ? 0 : -1}
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex flex-1 md:flex-none justify-center items-center gap-2 h-full px-3 md:px-6 text-[11px] md:text-xs font-semibold uppercase tracking-[0.1em] md:tracking-[0.15em] whitespace-nowrap transition-colors relative ${
                     isActive
@@ -304,7 +374,7 @@ export default function Home() {
                       : 'text-ink-3 hover:text-ink-2'
                   }`}
                 >
-                  <span className={isActive ? 'text-brand' : 'text-ink-3'}>{tab.icon}</span>
+                  <span aria-hidden className={isActive ? 'text-brand' : 'text-ink-3'}>{tab.icon}</span>
                   {tab.label}
                   {isActive && (
                     <div className="absolute bottom-0 left-0 w-full h-[2px] bg-brand" />
@@ -312,11 +382,11 @@ export default function Home() {
                 </button>
               );
             })}
-          </nav>
+          </div>
 
           {/* EXPERIENCE */}
           {activeTab === "experience" && (
-            <div className="md:h-full py-5 md:py-3 2xl:py-5 px-5 md:px-8 lg:px-10 md:overflow-y-auto no-scrollbar">
+            <div role="tabpanel" id="panel-experience" aria-labelledby="tab-experience" className="md:h-full py-5 md:py-3 2xl:py-5 px-5 md:px-8 lg:px-10 md:overflow-y-auto no-scrollbar">
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-8 w-full">
                 {experience.map((e, index) => (
                   <div key={e.id} className="relative flex flex-col border-l border-line pl-5">
@@ -348,12 +418,32 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+
+              {/* Certificaciones */}
+              <div className="mt-10 mb-2">
+                <h3 className="flex items-center gap-2 text-brand text-[10px] 2xl:text-xs font-mono uppercase tracking-[0.2em] mb-3 pb-1.5 border-b border-line">
+                  <Award size={13} aria-hidden /> {t.certifications}
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                  {CERTIFICATIONS.map(c => (
+                    <div key={c.id} className="flex flex-col gap-1 bg-surface border border-line rounded-md px-4 py-3 hover:border-brand transition-colors">
+                      <span className="text-ink text-sm font-semibold leading-snug">{c.name}</span>
+                      <span className="text-ink-3 text-[10px] font-mono uppercase tracking-widest">{c.issuer} · {c.date}</span>
+                      {c.url && (
+                        <a href={c.url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[11px] text-ink-2 hover:text-brand transition-colors mt-1 w-fit">
+                          <ExternalLink size={12} aria-hidden /> {t.viewCredential}
+                        </a>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
 
           {/* PROJECTS (Master-Detail) */}
           {activeTab === "projects" && (
-            <div className="flex flex-col lg:flex-row md:h-full w-full md:overflow-y-auto lg:overflow-hidden no-scrollbar">
+            <div role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" className="flex flex-col lg:flex-row md:h-full w-full md:overflow-y-auto lg:overflow-hidden no-scrollbar">
               {/* Project List */}
               <div className="w-full lg:w-1/3 border-b lg:border-b-0 lg:border-r border-line bg-surface flex flex-col shrink-0 lg:overflow-y-auto no-scrollbar">
                 {/* Category selector */}
@@ -363,7 +453,8 @@ export default function Home() {
                     return (
                       <button
                         key={cat.id}
-                        onClick={() => setActiveProjectId(projects.find(p => p.category === cat.id)?.id ?? activeProject.id)}
+                        aria-pressed={isActive}
+                        onClick={() => setActiveProject(projects.find(p => p.category === cat.id) ?? activeProject)}
                         className={`relative py-3.5 text-[11px] 2xl:text-[13px] font-mono uppercase tracking-widest transition-colors ${
                           isActive ? 'text-ink' : 'text-ink-3 hover:text-ink-2'
                         }`}
@@ -382,7 +473,8 @@ export default function Home() {
                   {projects.filter(p => p.category === activeProject.category).map(p => (
                     <button
                       key={p.id}
-                      onClick={() => setActiveProjectId(p.id)}
+                      aria-pressed={activeProject.id === p.id}
+                      onClick={() => setActiveProject(p)}
                       className={`shrink-0 px-3 py-2 rounded-md border text-xs font-semibold whitespace-nowrap transition-colors ${
                         activeProject.id === p.id
                           ? 'border-brand bg-brand/10 text-ink'
@@ -407,7 +499,8 @@ export default function Home() {
                       {items.map(p => (
                         <button
                           key={p.id}
-                          onClick={() => setActiveProjectId(p.id)}
+                          aria-pressed={activeProject.id === p.id}
+                          onClick={() => setActiveProject(p)}
                           className={`w-full text-left px-6 py-5 shrink-0 flex flex-col justify-center relative group border-b border-line transition-colors ${
                             activeProject.id === p.id
                               ? 'bg-brand/10'
@@ -433,7 +526,7 @@ export default function Home() {
 
           {/* STACK / SKILLS */}
           {activeTab === "skills" && (
-            <div className="md:h-full py-5 md:py-3 2xl:py-4 px-5 md:px-8 lg:px-10 md:overflow-y-auto no-scrollbar bg-base">
+            <div role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" className="md:h-full py-5 md:py-3 2xl:py-4 px-5 md:px-8 lg:px-10 md:overflow-y-auto no-scrollbar bg-base">
               {/* Destacados */}
               <div className="mb-4 2xl:mb-6">
                 <div className="flex items-baseline justify-between mb-2 pb-1.5 border-b border-line">
@@ -471,6 +564,57 @@ export default function Home() {
                     </div>
                   </div>
                 ))}
+              </div>
+            </div>
+          )}
+
+          {/* CONTACT + TESTIMONIALS */}
+          {activeTab === "contact" && (
+            <div role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" className="md:h-full py-6 md:py-8 px-5 md:px-8 lg:px-10 md:overflow-y-auto no-scrollbar bg-base">
+              <div className="max-w-4xl">
+                {CONTACT.available && (
+                  <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 border border-emerald-500/40 bg-emerald-500/10 rounded-md px-2.5 py-1 mb-4">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> {t.available}
+                  </span>
+                )}
+                <h2 className="text-2xl md:text-3xl text-ink font-semibold tracking-tight">{t.contactTitle}</h2>
+                <p className="text-ink-2 text-sm leading-relaxed mt-3 max-w-2xl">{t.contactText}</p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+                  {[
+                    { href: whatsappUrl, label: t.contactWhatsapp, value: CONTACT.phone, icon: <MessageCircle size={18} />, external: true },
+                    { href: `mailto:${CONTACT.email}`, label: t.contactEmail, value: CONTACT.email, icon: <Mail size={18} /> },
+                    { href: `tel:+52${CONTACT.phone.replace(/\s/g, "")}`, label: t.contactPhone, value: CONTACT.phone, icon: <Phone size={18} /> },
+                  ].map(c => (
+                    <a
+                      key={c.label}
+                      href={c.href}
+                      {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                      className="group flex items-center gap-3 bg-surface border border-line rounded-md px-4 py-3.5 hover:border-brand transition-colors min-w-0"
+                    >
+                      <span className="text-ink-3 group-hover:text-brand transition-colors shrink-0" aria-hidden>{c.icon}</span>
+                      <span className="flex flex-col min-w-0">
+                        <span className="text-[9px] font-mono uppercase tracking-widest text-ink-3">{c.label}</span>
+                        <span className="text-ink text-sm font-medium truncate">{c.value}</span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+
+                <h3 className="flex items-center gap-2 text-brand text-[10px] 2xl:text-xs font-mono uppercase tracking-[0.2em] mt-10 mb-3 pb-1.5 border-b border-line">
+                  <Quote size={13} aria-hidden /> {t.testimonials}
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {testimonials.map(x => (
+                    <figure key={x.id} className="flex flex-col bg-surface border border-line rounded-md p-4">
+                      <blockquote className="text-ink-2 text-xs leading-relaxed flex-1">“{x.quote}”</blockquote>
+                      <figcaption className="mt-4 pt-3 border-t border-line">
+                        <div className="text-ink text-sm font-semibold">{x.author}</div>
+                        <div className="text-ink-3 text-[10px] font-mono uppercase tracking-widest mt-0.5">{x.role} · {x.company}</div>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
               </div>
             </div>
           )}

@@ -1,5 +1,5 @@
 import { useLang, type Lang } from "@/stores/useLang";
-import { EXPERIENCE, PROJECTS, PROJECT_CATEGORIES, SKILLS } from "./portfolio";
+import { EXPERIENCE, PROJECTS, PROJECT_CATEGORIES, SKILLS, TESTIMONIALS } from "./portfolio";
 
 /* ─ Textos de la interfaz ─ */
 export const UI = {
@@ -24,6 +24,23 @@ export const UI = {
     themeLight: "Cambiar a modo claro",
     themeDark: "Cambiar a modo oscuro",
     switchLang: "Switch to English",
+    tabContact: "Contacto",
+    available: "Disponible para freelance",
+    hireMe: "Contáctame",
+    contactTitle: "¿Tienes un proyecto en mente?",
+    contactText: "Acepto proyectos freelance remotos: sistemas web, apps móviles, dashboards e integraciones. Cuéntame qué necesitas y te respondo en menos de 24 horas.",
+    contactEmail: "Correo",
+    contactWhatsapp: "WhatsApp",
+    contactPhone: "Teléfono",
+    whatsappMsg: "Hola Alexis, vi tu portafolio y me interesa platicar sobre un proyecto.",
+    certifications: "Certificaciones",
+    viewCredential: "Ver credencial",
+    testimonials: "Lo que dicen de mi trabajo",
+    prevImage: "Imagen anterior",
+    nextImage: "Imagen siguiente",
+    closeImage: "Cerrar",
+    goToImage: "Ir a la imagen",
+    openImage: "Ampliar imagen",
   },
   en: {
     pageTitle: "Alexis Sánchez Vázquez — Full Stack Developer",
@@ -46,6 +63,23 @@ export const UI = {
     themeLight: "Switch to light mode",
     themeDark: "Switch to dark mode",
     switchLang: "Cambiar a español",
+    tabContact: "Contact",
+    available: "Available for freelance",
+    hireMe: "Get in touch",
+    contactTitle: "Have a project in mind?",
+    contactText: "I take on remote freelance work: web systems, mobile apps, dashboards and integrations. Tell me what you need and I'll get back to you within 24 hours.",
+    contactEmail: "Email",
+    contactWhatsapp: "WhatsApp",
+    contactPhone: "Phone",
+    whatsappMsg: "Hi Alexis, I saw your portfolio and would like to talk about a project.",
+    certifications: "Certifications",
+    viewCredential: "View credential",
+    testimonials: "What people say",
+    prevImage: "Previous image",
+    nextImage: "Next image",
+    closeImage: "Close",
+    goToImage: "Go to image",
+    openImage: "Enlarge image",
   },
 } satisfies Record<Lang, Record<string, string | string[]>>;
 
@@ -216,6 +250,21 @@ const PROJECTS_EN: Record<number, { type: string; description: string }> = {
   },
 };
 
+const TESTIMONIALS_EN: Record<number, { quote: string; role: string }> = {
+  1: {
+    quote: "He delivered the site on time, bilingual and with a design that represents the company very well. Communication was clear throughout the project.",
+    role: "CEO",
+  },
+  2: {
+    quote: "Alexis understands the business before writing code. The Databoard gave us visibility into metrics we used to build by hand in Excel.",
+    role: "Operations Manager",
+  },
+  3: {
+    quote: "He led the development team with order and good documentation; the systems he built are still running in the field.",
+    role: "Project Coordinator",
+  },
+};
+
 const CATEGORIES_EN: Record<string, string> = {
   personal: "Personal",
   freelance: "Freelance",
@@ -228,16 +277,11 @@ const SKILL_TEXT_EN: Record<string, string> = {
   "Móvil & Escritorio": "Mobile & Desktop",
   "Librerías Frontend": "Frontend Libraries",
   "Bases de datos & ORMs": "Databases & ORMs",
-  "Control de versiones": "Version Control",
   "Servicios & Integraciones": "Services & Integrations",
-  "Reportes & Documentos": "Reports & Documents",
   "Testing & Calidad": "Testing & Quality",
   "Despliegue & APIs": "Deployment & APIs",
-  "Diseño & Marketing": "Design & Marketing",
+  "Diseño": "Design",
   "Habilidades": "Soft Skills",
-  "Diseño Gráfico": "Graphic Design",
-  "Marketing Digital": "Digital Marketing",
-  "Soporte Técnico": "Technical Support",
   "Liderazgo de Equipos": "Team Leadership",
   "Gestión de Proyectos": "Project Management",
   "Análisis de Requerimientos": "Requirements Analysis",
@@ -262,5 +306,6 @@ export function usePortfolio() {
       ? PROJECT_CATEGORIES.map((c) => ({ ...c, label: CATEGORIES_EN[c.id] ?? c.label }))
       : PROJECT_CATEGORIES,
     skills: SKILLS,
+    testimonials: en ? TESTIMONIALS.map((x) => ({ ...x, ...TESTIMONIALS_EN[x.id] })) : TESTIMONIALS,
   };
 }

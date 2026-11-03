@@ -5,16 +5,57 @@
     <link rel="icon" type="image/svg+xml" href="/logo_atomic.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- SEO -->
+    <!-- SEO (los años de experiencia se calculan en el build desde src/data/portfolio.ts, ver vite.config.ts) -->
     <title>Alexis Sánchez Vázquez — Desarrollador Full Stack</title>
-    <meta name="description" content="Portafolio de Alexis Rodrigo Sánchez Vázquez, Desarrollador de Software Full Stack con más de 6 años de experiencia en React, Vue.js, Node.js y arquitecturas escalables. Residente en Ciudad del Carmen, Campeche." />
-    <meta name="keywords" content="desarrollador web, full stack, React, Node.js, Ciudad del Carmen, Campeche, México, Software Engineer" />
+    <meta name="description" content="Portafolio de Alexis Rodrigo Sánchez Vázquez, Desarrollador de Software Full Stack con más de {{YEARS_EXPERIENCE}} años de experiencia en React, Node.js, TypeScript y .NET. Disponible para proyectos freelance. Ciudad del Carmen, Campeche." />
     <meta name="author" content="Alexis Rodrigo Sánchez Vázquez" />
+    <meta name="theme-color" content="#080a0f" />
+    <link rel="canonical" href="https://asanchez.arcandevs.com/" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Alexis Sánchez Vázquez — Desarrollador Full Stack" />
-    <meta property="og:description" content="Portafolio profesional. Más de 5 años de experiencia en desarrollo web y móvil." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://asanchez.arcandevs.com/" />
+    <meta property="og:site_name" content="Alexis Sánchez" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Alexis Sánchez Vázquez — Desarrollador Full Stack" />
+    <meta property="og:description" content="Más de {{YEARS_EXPERIENCE}} años construyendo sistemas web, apps móviles y dashboards con React, Node.js y .NET. Disponible para freelance." />
+    <meta property="og:image" content="https://asanchez.arcandevs.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alexis Sánchez — Full Stack Developer" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alexis Sánchez Vázquez — Desarrollador Full Stack" />
+    <meta name="twitter:description" content="Más de {{YEARS_EXPERIENCE}} años construyendo sistemas web, apps móviles y dashboards con React, Node.js y .NET." />
+    <meta name="twitter:image" content="https://asanchez.arcandevs.com/og-image.png" />
+
+    <!-- Datos estructurados -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Alexis Rodrigo Sánchez Vázquez",
+        "alternateName": "Alexis Sánchez",
+        "jobTitle": "Desarrollador Full Stack",
+        "url": "https://asanchez.arcandevs.com/",
+        "image": "https://asanchez.arcandevs.com/og-image.png",
+        "email": "mailto:alex_180796@hotmail.com",
+        "telephone": "+52 938 128 0515",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ciudad del Carmen",
+          "addressRegion": "Campeche",
+          "addressCountry": "MX"
+        },
+        "sameAs": [
+          "https://github.com/asanchezx96",
+          "https://www.linkedin.com/in/asanchezx96/"
+        ],
+        "knowsAbout": ["React", "TypeScript", "Node.js", "NestJS", "Next.js", ".NET", "C#", "SQL Server", "PostgreSQL", "Flutter"]
+      }
+    </script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

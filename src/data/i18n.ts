@@ -28,6 +28,7 @@ export const UI = {
     clearFilter: "Limpiar filtro",
     filteringBy: "Filtrado por",
     noPreview: "Sin capturas publicadas aún",
+    platform: { escritorio: "Escritorio", movil: "Móvil", web: "Web" },
     copyEmail: "Copiar correo",
     copiedEmail: "¡Copiado!",
     clickToFilter: "Clic para ver proyectos con esta tecnología",
@@ -54,7 +55,7 @@ export const UI = {
     closeImage: "Cerrar",
     goToImage: "Ir a la imagen",
     openImage: "Ampliar imagen",
-    currentJob: "Empleo actual",
+    current: "Actual",
     notFoundTitle: "Esta página no existe",
     notFoundText: "El enlace está incompleto o la página cambió de lugar.",
     backHome: "Volver al portafolio",
@@ -84,6 +85,7 @@ export const UI = {
     clearFilter: "Clear filter",
     filteringBy: "Filtered by",
     noPreview: "No screenshots published yet",
+    platform: { escritorio: "Desktop", movil: "Mobile", web: "Web" },
     copyEmail: "Copy email",
     copiedEmail: "Copied!",
     clickToFilter: "Click to see projects using this tech",
@@ -110,12 +112,12 @@ export const UI = {
     closeImage: "Close",
     goToImage: "Go to image",
     openImage: "Enlarge image",
-    currentJob: "Current job",
+    current: "Current",
     notFoundTitle: "This page doesn't exist",
     notFoundText: "The link is incomplete or the page has moved.",
     backHome: "Back to the portfolio",
   },
-} satisfies Record<Lang, Record<string, string | string[]>>;
+} satisfies Record<Lang, Record<string, string | string[] | Record<string, string>>>;
 
 /* ─ Traducciones del contenido (el español vive en portfolio.ts) ─ */
 const MONTHS_EN: Record<string, string> = {
@@ -189,16 +191,6 @@ const EXPERIENCE_EN: Record<number, { role: string; mode: string; activities: st
 };
 
 const PROJECTS_EN: Record<number, { type: string; description: string }> = {
-  1: {
-    type: "Game / Full Stack",
-    description:
-      "MMORPG in development with a persistent world, real-time combat, a player-driven economy and an expansive narrative. Distributed architecture with a dedicated game server and a web/desktop client.",
-  },
-  2: {
-    type: "Game / Multiplayer",
-    description:
-      "Turn-based multiplayer tactics game set in Necrosis Evolutiva: squads of A.S.T.R.A. operatives (soldier, riot officer, firefighter and medic) combine their abilities to survive hordes and hostile dimensions. The server is authoritative: it validates every move and shot, and clients only render the game state in real time.",
-  },
   3: {
     type: "SaaS / Backups",
     description:
@@ -285,7 +277,7 @@ const PROJECTS_EN: Record<number, { type: string; description: string }> = {
   23: {
     type: "Desktop / Dev Tool",
     description:
-      "Windows system tray app (Tauri 2 + Rust + TypeScript) that tracks token usage and plan limits across Claude Code, Codex and Gemini (Antigravity) without storing passwords or sessions. Features a customizable floating widget, global quick launcher (Ctrl+Alt+P), limit alerts, categories, favorites and a VS Code extension that opens each project with its assigned account.",
+      "Windows system tray app (Tauri 2 + Rust + TypeScript) that tracks token usage and plan limits across Claude Code, Codex and Gemini (Antigravity) without storing passwords or sessions. Draws a live graph of the agents in each conversation and the messages they send each other. Features a customizable floating widget, global quick launcher (Ctrl+Alt+P), limit alerts, categories, favorites and a VS Code extension that opens each project with its assigned account.",
   },
   24: {
     type: "Mobile App / Utilities",
@@ -295,7 +287,7 @@ const PROJECTS_EN: Record<number, { type: string; description: string }> = {
   25: {
     type: "Game / Full Stack",
     description:
-      "Full cross-platform game ecosystem (NOVATERRA): mobile client built in Godot 4, web portal in React and Vite, Express/TypeScript backend backed by MySQL, Sequelize and Redis, and a public Android APK releases repository.",
+      "MMORPG for Android and desktop in development, set in NOVATERRA: a persistent world shown in 3D with pixel art, real-time combat, quests, NPCs and several regions. The interface adapts to the device: touch controls on mobile and full panels on desktop. The server is authoritative, and the project spans the Godot 4 client, the Node.js backend and the web portal for accounts and community.",
   },
   26: {
     type: "Desktop / Game Tool",
@@ -312,20 +304,10 @@ const PROJECTS_EN: Record<number, { type: string; description: string }> = {
     description:
       "Reusable boilerplate for building native desktop apps (Edge WebView2 on Windows, WebKit on macOS/Linux) with a React + Vite + Tailwind UI and a token-authenticated local FastAPI backend, WebSockets, system tray and PyInstaller / Inno Setup packaging.",
   },
-  29: {
-    type: "Editor / Open Source",
-    description:
-      "Custom fork of Visual Studio Code (Code - OSS) tailored as the foundation for the Arcan development environment.",
-  },
   30: {
     type: "SaaS / Personal Finance",
     description:
       "Personal finance web app unifying accounts, income sources, payment schedules, cash-flow projections, real expense tracking, period closings and an interactive savings, financing and scenario simulator.",
-  },
-  31: {
-    type: "LMS Platform / Multi-tenant",
-    description:
-      "Multi-tenant learning and training platform with CASL-powered RBAC, global and workspace roles, instructor and enterprise request workflows, enrollments, Cloudinary storage, video streaming and OpenAPI/Swagger documentation.",
   },
   32: {
     type: "Corporate Website",
@@ -341,6 +323,11 @@ const PROJECTS_EN: Record<number, { type: string; description: string }> = {
     type: "Local Agent / Integration",
     description:
       "Desktop agent and Python WebSocket server suite bridging web applications with local services and databases (including Microsip integration) in real time.",
+  },
+  35: {
+    type: "Game / Mobile App",
+    description:
+      "Collection of 24 games for Android built in Godot 4: logic, observation, reflexes and memory, with sudoku, nonograms, solitaire, water sort, arrows, hidden objects and more. It works offline and, with an account, saves progress to the cloud. Includes daily challenges, a weekly tournament, leaderboards, achievements and a shop that uses in-game coins.",
   },
 };
 

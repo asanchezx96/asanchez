@@ -433,26 +433,31 @@ export interface ProjectItem {
 export const PROJECTS: ProjectItem[] = [
   /* Personales */
   {
-    id: 1,
-    name: "Arcan MMORPG",
-    folder: "arcan-mmorpg",
+    id: 25,
+    name: "What Worlds Remain",
+    folder: "what-worlds-remain",
     type: "Game / Full Stack",
     category: "personal",
     description:
-      "MMORPG en desarrollo con mundo persistente, sistema de combate en tiempo real, economía de jugadores y narrativa expansiva. Arquitectura distribuida con servidor de juego dedicado y cliente web/desktop.",
-    tech: ["TypeScript", "React", "C#", ".NET", "MySQL", "WebSockets"],
-    repos: [],
+      "MMORPG para Android y escritorio en desarrollo, ambientado en NOVATERRA: mundo persistente visto en 3D con arte pixel art, combate en tiempo real, misiones, NPCs y varias zonas. La interfaz cambia según el equipo: controles táctiles en el móvil y paneles completos en escritorio. El servidor es autoritativo y el proyecto incluye el cliente en Godot 4, el backend en Node.js y el portal web de cuentas y comunidad.",
+    tech: ["Godot", "TypeScript", "React", "Node.js", "Socket.IO", "Express", "Sequelize", "MySQL", "Redis"],
+    url: "https://wwr.arcandevs.com",
+    repos: [
+      {
+        label: "what-worlds-remain-releases",
+        url: "https://github.com/asanchezx96/what-worlds-remain-releases",
+      },
+    ],
   },
   {
-    id: 2,
-    name: "StrikePoint",
-    folder: "strikepoint",
-    type: "Game / Multijugador",
+    id: 35,
+    name: "Minijuegos",
+    folder: "minijuegos",
+    type: "Game / App Móvil",
     category: "personal",
     description:
-      "Juego táctico multijugador por turnos ambientado en Necrosis Evolutiva: escuadras de operativos A.S.T.R.A. (soldado, antimotín, bombero y médico) que combinan sus habilidades para sobrevivir a hordas y dimensiones hostiles. El servidor es autoritativo: valida cada movimiento y disparo, y los clientes solo reproducen el estado del juego en tiempo real.",
-    tech: ["React", "Phaser", "Node.js", "Socket.IO", "TypeScript", "MySQL"],
-    url: "https://game.arcandevs.com",
+      "Colección de 24 juegos para Android hecha en Godot 4: lógica, observación, reflejos y memoria, con sudoku, nonogramas, solitario, botellas, flechas, objetos ocultos y más. Funciona sin conexión y, con una cuenta, guarda el progreso en la nube. Incluye retos diarios, torneo semanal, clasificación, logros y tienda con monedas del propio juego.",
+    tech: ["Godot", "GDScript", "Node.js", "MySQL", "Android"],
     repos: [],
   },
   {
@@ -550,7 +555,7 @@ export const PROJECTS: ProjectItem[] = [
     type: "Desktop / Dev Tool",
     category: "personal",
     description:
-      "Aplicación de bandeja para Windows (Tauri 2 + Rust + TypeScript) que muestra el consumo de tokens y los límites de plan de Claude Code, Codex y Gemini (Antigravity) sin almacenar contraseñas ni sesiones. Incluye widget flotante personalizable, buscador rápido global (Ctrl+Alt+P), alertas de límite, categorías, favoritos y una extensión de VS Code que abre cada proyecto con su cuenta correspondiente.",
+      "Aplicación de bandeja para Windows (Tauri 2 + Rust + TypeScript) que muestra el consumo de tokens y los límites de plan de Claude Code, Codex y Gemini (Antigravity) sin almacenar contraseñas ni sesiones. Dibuja un grafo en vivo de los agentes de cada conversación y de los mensajes que se envían entre sí. Incluye widget flotante personalizable, buscador rápido global (Ctrl+Alt+P), alertas de límite, categorías, favoritos y una extensión de VS Code que abre cada proyecto con su cuenta correspondiente.",
     tech: ["Rust", "Tauri", "TypeScript", "Vite", "HTML5", "CSS"],
     repos: [
       {
@@ -572,22 +577,6 @@ export const PROJECTS: ProjectItem[] = [
       {
         label: "arc-tools",
         url: "https://github.com/asanchezx96/arc-tools",
-      },
-    ],
-  },
-  {
-    id: 25,
-    name: "What Worlds Remain",
-    folder: "what-worlds-remain",
-    type: "Game / Full Stack",
-    category: "personal",
-    description:
-      "Ecosistema completo de juego multiplataforma (NOVATERRA): cliente móvil desarrollado en Godot 4, portal web en React y Vite, backend REST en Express/TypeScript con MySQL, Sequelize y Redis, y repositorio público de distribución de releases (APK Android).",
-    tech: ["Godot", "TypeScript", "React", "Node.js", "Express", "Sequelize", "MySQL", "Redis"],
-    repos: [
-      {
-        label: "what-worlds-remain-releases",
-        url: "https://github.com/asanchezx96/what-worlds-remain-releases",
       },
     ],
   },
@@ -635,22 +624,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 29,
-    name: "ArcanVS",
-    folder: "arcanvs",
-    type: "Editor / Open Source",
-    category: "personal",
-    description:
-      "Fork personalizado de Visual Studio Code (Code - OSS) adaptado como base del entorno de desarrollo Arcan.",
-    tech: ["TypeScript", "Node.js", "CSS", "HTML5"],
-    repos: [
-      {
-        label: "arcanvs",
-        url: "https://github.com/asanchezx96/arcanvs",
-      },
-    ],
-  },
-  {
     id: 30,
     name: "EconApp",
     folder: "econapp",
@@ -659,17 +632,6 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Aplicación web de finanzas personales que unifica cuentas, fuentes de ingreso, cronograma de pagos, proyección de flujo de efectivo, control de gastos reales, cierres de periodo y un simulador de ahorro, financiamiento y escenarios comparativos.",
     tech: ["React", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Docker", "TanStack Query", "Vitest"],
-    repos: [],
-  },
-  {
-    id: 31,
-    name: "Entercourse",
-    folder: "entercourse",
-    type: "Plataforma LMS / Multi-tenant",
-    category: "personal",
-    description:
-      "Plataforma de cursos y capacitación multi-empresa con control de acceso RBAC (CASL), roles globales y por espacio de trabajo, gestión de instructores y solicitudes empresariales, inscripciones, almacenamiento en Cloudinary, streaming de video y documentación OpenAPI/Swagger.",
-    tech: ["React", "TypeScript", "Node.js", "Express", "Sequelize", "MySQL", "Swagger / OpenAPI"],
     repos: [],
   },
   /* Freelance */

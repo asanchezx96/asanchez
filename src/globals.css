@@ -3,46 +3,40 @@
 @tailwind utilities;
 
 /* ── Tokens ──
-   Canales RGB para que Tailwind pueda aplicar opacidad (bg-brand/10). */
+   Canales RGB para que Tailwind pueda aplicar opacidad (bg-brand/10).
+   La paleta sale del logo: azul marino (#050D42) y azul eléctrico (#2F4BFF), con ámbar como segundo acento.
+   Para cambiar el color del sitio basta con tocar brand, brand-solid y signal en los dos temas. */
 :root {
-  --c-base:     246 247 250;
-  --c-surface:  255 255 255;
-  --c-panel:    239 242 247;
-  --c-line:     223 228 237;
-  --c-line-2:   196 204 217;
-  --c-ink:      15 23 42;
-  --c-ink-2:    61 74 96;
-  --c-ink-3:    96 108 130;
-  --c-brand:    37 99 235;
-  --c-overlay:  15 23 42;
+  --c-base:        245 246 252;  /* fondo de la página */
+  --c-surface:     255 255 255;  /* tarjetas, barras y panel lateral */
+  --c-panel:       237 240 251;  /* relleno de etiquetas y zonas hundidas */
+  --c-line:        222 226 242;
+  --c-line-2:      192 199 226;
+  --c-ink:         9 13 48;      /* títulos */
+  --c-ink-2:       58 66 104;    /* texto */
+  --c-ink-3:       94 102 138;   /* texto secundario (contraste AA sobre los tres fondos) */
+  --c-brand:       47 75 255;    /* acento: enlaces, iconos, estados activos */
+  --c-brand-solid: 47 75 255;    /* relleno de botones, con texto blanco */
+  --c-signal:      150 70 5;     /* segundo acento: insignias que deben destacar */
+  --c-overlay:     9 13 48;
+  --radius:        0.75rem;
   color-scheme: light;
 }
 
 .dark {
-  --c-base:     8 10 15;
-  --c-surface:  13 16 23;
-  --c-panel:    19 23 33;
-  --c-line:     30 36 50;
-  --c-line-2:   48 57 76;
-  --c-ink:      236 239 245;
-  --c-ink-2:    163 172 189;
-  --c-ink-3:    118 129 150;
-  --c-brand:    99 160 255;
-  --c-overlay:  2 4 8;
+  --c-base:        7 10 24;
+  --c-surface:     12 16 34;
+  --c-panel:       19 25 50;
+  --c-line:        32 40 74;
+  --c-line-2:      52 63 106;
+  --c-ink:         238 241 252;
+  --c-ink-2:       172 180 208;
+  --c-ink-3:       126 135 170;
+  --c-brand:       134 150 255;
+  --c-brand-solid: 62 86 255;
+  --c-signal:      251 191 36;
+  --c-overlay:     2 3 10;
   color-scheme: dark;
-}
-
-/* Alias usados por las clases CSS de abajo */
-:root, .dark {
-  --bg:        rgb(var(--c-base));
-  --surface:   rgb(var(--c-surface));
-  --subtle:    rgb(var(--c-panel));
-  --border:    rgb(var(--c-line));
-  --border-2:  rgb(var(--c-line-2));
-  --txt:       rgb(var(--c-ink));
-  --txt-2:     rgb(var(--c-ink-2));
-  --txt-3:     rgb(var(--c-ink-3));
-  --accent:    rgb(var(--c-brand));
 }
 
 /* ── Base ── */
@@ -51,8 +45,8 @@
   html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
   body {
     font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--txt);
+    background: rgb(var(--c-base));
+    color: rgb(var(--c-ink));
     font-size: 15px;
     line-height: 1.6;
     overflow-x: hidden;
@@ -64,220 +58,73 @@
   a { color: inherit; text-decoration: none; }
   button { font-family: inherit; }
 
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--border-2); }
-  ::-webkit-scrollbar-thumb:hover { background: var(--txt-3); }
-}
-
-/* ── Label ── */
-.label {
-  display: block;
-  font-family: monospace;
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--txt-3);
-  margin-bottom: 24px;
-}
-
-/* ── Tag ── */
-.tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 9px;
-  border: 1px solid var(--border);
-  font-size: 0.73rem;
-  color: var(--txt-2);
-  background: var(--surface);
-  cursor: default;
-  user-select: none;
-  font-family: monospace;
-  transition: border-color .15s, color .15s;
-}
-.tag:hover { border-color: var(--accent); color: var(--accent); }
-
-/* ── Buttons ── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  line-height: 1;
-  white-space: nowrap;
-  text-decoration: none;
-  transition: opacity .15s;
-}
-.btn:hover { opacity: .72; }
-
-.btn-solid {
-  background: var(--txt);
-  color: var(--bg);
-}
-.btn-ghost {
-  background: transparent;
-  color: var(--txt-2);
-  border: 1px solid var(--border-2);
-}
-
-/* ── Modal ── */
-@keyframes modalIn {
-  from { opacity: 0; transform: scale(0.96) translateY(8px); }
-  to   { opacity: 1; transform: scale(1)    translateY(0); }
-}
-
-.modal-body {
-  display: grid;
-  grid-template-columns: 55% 45%;
-  flex: 1;
-  overflow: hidden;
-  min-height: 0;
-}
-
-.modal-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--txt-2);
-  width: 32px;
-  height: 32px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  line-height: 1;
-  transition: color .15s, border-color .15s;
-  z-index: 1;
-}
-.modal-arrow:hover { color: var(--txt); border-color: var(--border-2); }
-.modal-arrow-l { left: 8px; }
-.modal-arrow-r { right: 8px; }
-
-/* ── Animations ── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.fu { animation: fadeUp .55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-.d1 { animation-delay: .08s; opacity: 0; }
-.d2 { animation-delay: .16s; opacity: 0; }
-.d3 { animation-delay: .24s; opacity: 0; }
-.d4 { animation-delay: .32s; opacity: 0; }
-.d5 { animation-delay: .40s; opacity: 0; }
-
-/* ── Skills row ── */
-.skrow {
-  display: grid;
-  grid-template-columns: 148px 1fr;
-  gap: 24px;
-  align-items: flex-start;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--border);
-}
-.skrow-label {
-  font-size: 0.78rem;
-  color: var(--txt-3);
-  padding-top: 3px;
-  font-family: monospace;
-  letter-spacing: 0.04em;
-}
-
-/* ── Specialties grid ── */
-.spec-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-}
-
-/* ── Projects compact grid ── */
-.proj-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border: 1px solid var(--border);
-}
-.proj-card {
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-  cursor: pointer;
-  transition: background .15s;
-  overflow: hidden;
-}
-.proj-card:hover { background: var(--subtle); }
-
-
-/* ── Experience row ── */
-.xrow {
-  display: grid;
-  grid-template-columns: 140px 1fr 20px;
-  gap: 16px;
-  width: 100%;
-  padding: 16px 0;
-  background: none;
-  border: none;
-  border-top: 1px solid var(--border);
-  cursor: pointer;
-  text-align: left;
-  align-items: center;
-  color: inherit;
-  font-family: inherit;
-  transition: none;
-}
-.xrow-detail {
-  padding-left: 156px;
-}
-
-/* ── Responsive ── */
-@media (max-width: 680px) {
-  /* Hero & About grids */
-  .hero-grid  { grid-template-columns: 1fr !important; }
-  .about-grid { grid-template-columns: 1fr !important; }
-
-  /* Skills: stack label above tags */
-  .skrow {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 14px 0;
-  }
-  .skrow-label {
-    padding-top: 0;
+  /* Foco visible solo al navegar con teclado */
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-brand));
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 
-  /* Specialties: 2 columns on mobile */
-  .spec-grid {
-    grid-template-columns: 1fr 1fr;
+  ::selection { background: rgb(var(--c-brand) / 0.28); }
+
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--c-line-2)) transparent; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--c-line-2)); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-ink-3)); }
+}
+
+/* ── Componentes ── */
+@layer components {
+  /* Rótulo pequeño en mayúsculas (fechas, títulos de sección, tipos) */
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase leading-4 tracking-[0.12em] text-ink-3;
   }
 
-  /* Modal: stack on mobile */
-  .modal-body {
-    grid-template-columns: 1fr;
-    overflow-y: auto;
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .card-link {
+    @apply transition-[border-color,transform] duration-150 hover:-translate-y-px hover:border-brand/60;
   }
 
-  /* Projects: 2 columns on mobile */
-  .proj-grid {
-    grid-template-columns: repeat(2, 1fr);
+  /* Etiqueta de tecnología */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-panel px-2 py-0.5 font-mono text-[11px] leading-5 text-ink-2 transition-colors;
+  }
+  button.chip:hover { @apply border-brand/60 text-ink; }
+
+  /* Insignias */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase leading-4 tracking-[0.1em];
+  }
+  .badge-brand  { @apply border-brand/30 bg-brand/10 text-brand; }
+  .badge-signal { @apply border-signal/30 bg-signal/[0.14] text-signal; }
+  .badge-ok     { @apply border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400; }
+
+  /* Botones */
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-semibold transition;
+  }
+  .btn-sm { @apply h-9 px-3.5 text-[13px]; }
+  .btn-primary {
+    @apply bg-brand-solid text-white hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply border border-line-2 bg-surface text-ink hover:border-brand hover:text-brand;
   }
 
-  /* Experience: hide date, 2-col layout */
-  .xrow {
-    grid-template-columns: 1fr 20px;
-  }
-  .xrow-date {
-    display: none;
-  }
-  .xrow-detail {
-    padding-left: 0;
+  /* Cuadro con icono */
+  .icon-tile {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand;
   }
 }
+
 /* ── Scroll sin barra visible (tiras horizontales en móvil, paneles) ── */
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

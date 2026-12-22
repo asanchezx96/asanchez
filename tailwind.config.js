@@ -1,3 +1,5 @@
+const plugin = require("tailwindcss/plugin");
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
@@ -31,7 +33,11 @@ module.exports = {
           2: "rgb(var(--c-ink-2) / <alpha-value>)",
           3: "rgb(var(--c-ink-3) / <alpha-value>)",
         },
-        brand: "rgb(var(--c-brand) / <alpha-value>)",
+        brand: {
+          DEFAULT: "rgb(var(--c-brand) / <alpha-value>)",
+          solid: "rgb(var(--c-brand-solid) / <alpha-value>)",
+        },
+        signal: "rgb(var(--c-signal) / <alpha-value>)",
         overlay: "rgb(var(--c-overlay) / <alpha-value>)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -92,5 +98,9 @@ module.exports = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    /* Pantallas con poca altura (portátiles): `short:` compacta el panel lateral */
+    plugin(({ addVariant }) => addVariant("short", "@media (max-height: 800px)")),
+  ],
 };

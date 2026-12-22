@@ -12,7 +12,7 @@
   --c-line-2:   196 204 217;
   --c-ink:      15 23 42;
   --c-ink-2:    61 74 96;
-  --c-ink-3:    107 119 140;
+  --c-ink-3:    96 108 130;
   --c-brand:    37 99 235;
   --c-overlay:  15 23 42;
   color-scheme: light;
@@ -26,7 +26,7 @@
   --c-line-2:   48 57 76;
   --c-ink:      236 239 245;
   --c-ink-2:    163 172 189;
-  --c-ink-3:    105 116 137;
+  --c-ink-3:    118 129 150;
   --c-brand:    99 160 255;
   --c-overlay:  2 4 8;
   color-scheme: dark;
@@ -50,7 +50,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
   body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
     background: var(--bg);
     color: var(--txt);
     font-size: 15px;
@@ -59,7 +59,7 @@
     transition: background-color .2s, color .2s;
   }
   code, .mono {
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-family: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
   }
   a { color: inherit; text-decoration: none; }
   button { font-family: inherit; }

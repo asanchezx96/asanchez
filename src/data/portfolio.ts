@@ -48,6 +48,14 @@ export const SKILLS: { label: string; items: string[] }[] = [
       "Ionic",
       "PWA",
       "Tauri",
+      "WebView2",
+    ],
+  },
+  {
+    label: "Game Dev",
+    items: [
+      "Godot",
+      "Phaser",
     ],
   },
   {
@@ -71,6 +79,7 @@ export const SKILLS: { label: string; items: string[] }[] = [
       "SQLite",
       "Redis",
       "Prisma",
+      "Sequelize",
     ],
   },
   {
@@ -198,6 +207,10 @@ export const SKILL_USAGE: Record<string, number> = {
   "OpenAI": 2,
   "AWS S3": 1,
   "Claude API": 1,
+  "Sequelize": 5,
+  "WebView2": 2,
+  "Godot": 1,
+  "Phaser": 1,
 };
 
 /* ─ Experience ─ */
@@ -210,9 +223,12 @@ export interface ExperienceItem {
   location: string;
   activities: string[];
   tech: string[];
+  /** Empleo vigente (termina en "Actualidad"); se calcula abajo, no se escribe a mano. */
+  current?: boolean;
 }
 
-export const EXPERIENCE: ExperienceItem[] = [
+/** En cualquier orden: EXPERIENCE los ordena por fecha. */
+const JOBS: ExperienceItem[] = [
   {
     id: 7,
     date: "Ago 2026 – Sep 2026",
@@ -321,6 +337,21 @@ const parseMonth = (s: string) => {
   return new Date(Number(y), MONTHS_ES.indexOf(m), 1);
 };
 
+/** "May 2024 – Actualidad" → fin del periodo; un empleo vigente va antes que cualquier fecha. */
+const periodEnd = (date: string) => {
+  const end = date.split("–")[1].trim();
+  return end === "Actualidad" ? Infinity : parseMonth(end).getTime();
+};
+const periodStart = (date: string) => parseMonth(date.split("–")[0]).getTime();
+
+/** Experiencia en orden de currículum: primero el empleo vigente y después del más reciente al más antiguo. */
+export const EXPERIENCE: ExperienceItem[] = JOBS.map((e) => ({ ...e, current: periodEnd(e.date) === Infinity })).sort(
+  (a, b) => {
+    const [ea, eb] = [periodEnd(a.date), periodEnd(b.date)];
+    return ea === eb ? periodStart(b.date) - periodStart(a.date) : eb - ea;
+  }
+);
+
 /** Años completos desde el primer empleo registrado en EXPERIENCE. */
 export const YEARS_EXPERIENCE = Math.floor(
   (Date.now() - Math.min(...EXPERIENCE.map((e) => parseMonth(e.date.split("–")[0]).getTime()))) /
@@ -346,7 +377,8 @@ export const CONTACT = {
 };
 
 /* ─ Certificaciones ─ */
-// TODO: datos de ejemplo, reemplazar por certificaciones reales.
+// Solo certificaciones reales: la sección aparece en la pestaña Experiencia cuando hay al menos una.
+// Ejemplo: { id: 1, name: "Nombre de la certificación", issuer: "Quién la emite", date: "2025", url: "https://…" }
 export interface CertificationItem {
   id: number;
   name: string;
@@ -355,15 +387,12 @@ export interface CertificationItem {
   url?: string;
 }
 
-export const CERTIFICATIONS: CertificationItem[] = [
-  { id: 1, name: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", date: "2025" },
-  { id: 2, name: "Meta Front-End Developer", issuer: "Coursera", date: "2024" },
-  { id: 3, name: "Scrum Fundamentals Certified", issuer: "SCRUMstudy", date: "2023" },
-  { id: 4, name: "MongoDB Node.js Developer Path", issuer: "MongoDB University", date: "2023" },
-];
+export const CERTIFICATIONS: CertificationItem[] = [];
 
 /* ─ Testimonios ─ */
-// TODO: datos de ejemplo, reemplazar por testimonios reales (con permiso del autor).
+// Solo testimonios reales y con permiso de quien los firma: la sección aparece en Contacto cuando hay al menos uno.
+// Ejemplo: { id: 1, quote: "Texto del testimonio", author: "Nombre y apellido", role: "Puesto", company: "Empresa" }
+// La traducción al inglés de cada uno va en TESTIMONIALS_EN (i18n.ts), con el mismo id.
 export interface TestimonialItem {
   id: number;
   quote: string;
@@ -372,32 +401,7 @@ export interface TestimonialItem {
   company: string;
 }
 
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: 1,
-    quote:
-      "Entregó el sitio en tiempo, bilingüe y con un diseño que refleja muy bien a la empresa. La comunicación fue clara durante todo el proyecto.",
-    author: "Nombre Apellido",
-    role: "Director General",
-    company: "MOVA Energía",
-  },
-  {
-    id: 2,
-    quote:
-      "Alexis entiende el negocio antes de escribir código. El Databoard nos dio visibilidad de indicadores que antes armábamos a mano en Excel.",
-    author: "Nombre Apellido",
-    role: "Gerente de Operaciones",
-    company: "HCO Consultoría y Servicios",
-  },
-  {
-    id: 3,
-    quote:
-      "Lideró al equipo de desarrollo con orden y buena documentación; los sistemas que construyó siguen operando en campo.",
-    author: "Nombre Apellido",
-    role: "Coordinador de Proyectos",
-    company: "LarissaMX",
-  },
-];
+export const TESTIMONIALS: TestimonialItem[] = [];
 
 /* ─ Projects ─ */
 export interface RepoLink {
@@ -539,7 +543,149 @@ export const PROJECTS: ProjectItem[] = [
     url: "https://event-os.arcandevs.com/login",
     repos: [],
   },
+  {
+    id: 23,
+    name: "Vértice",
+    folder: "vertice-myaa",
+    type: "Desktop / Dev Tool",
+    category: "personal",
+    description:
+      "Aplicación de bandeja para Windows (Tauri 2 + Rust + TypeScript) que muestra el consumo de tokens y los límites de plan de Claude Code, Codex y Gemini (Antigravity) sin almacenar contraseñas ni sesiones. Incluye widget flotante personalizable, buscador rápido global (Ctrl+Alt+P), alertas de límite, categorías, favoritos y una extensión de VS Code que abre cada proyecto con su cuenta correspondiente.",
+    tech: ["Rust", "Tauri", "TypeScript", "Vite", "HTML5", "CSS"],
+    repos: [
+      {
+        label: "vertice-myaa",
+        url: "https://github.com/asanchezx96/vertice-myaa",
+      },
+    ],
+  },
+  {
+    id: 24,
+    name: "Arcan Tools",
+    folder: "arc-tools",
+    type: "App Móvil / Utilidades",
+    category: "personal",
+    description:
+      "App móvil para Android e iOS hecha en Flutter que reúne herramientas de productividad con procesamiento 100 % local (sin cuentas, servidores ni anuncios): editor de imágenes, compresor de video, visor y manipulador nativo de PDF (unir, reordenar, rotar, imágenes a PDF), escáner y generador de códigos QR/barras, escáner de documentos y reconocimiento de texto (OCR) en el dispositivo.",
+    tech: ["Flutter", "Dart", "PDFBox", "PDFKit", "OCR"],
+    repos: [
+      {
+        label: "arc-tools",
+        url: "https://github.com/asanchezx96/arc-tools",
+      },
+    ],
+  },
+  {
+    id: 25,
+    name: "What Worlds Remain",
+    folder: "what-worlds-remain",
+    type: "Game / Full Stack",
+    category: "personal",
+    description:
+      "Ecosistema completo de juego multiplataforma (NOVATERRA): cliente móvil desarrollado en Godot 4, portal web en React y Vite, backend REST en Express/TypeScript con MySQL, Sequelize y Redis, y repositorio público de distribución de releases (APK Android).",
+    tech: ["Godot", "TypeScript", "React", "Node.js", "Express", "Sequelize", "MySQL", "Redis"],
+    repos: [
+      {
+        label: "what-worlds-remain-releases",
+        url: "https://github.com/asanchezx96/what-worlds-remain-releases",
+      },
+    ],
+  },
+  {
+    id: 26,
+    name: "AtlasMap Editor",
+    folder: "tiled-map-editor",
+    type: "Desktop / Game Tool",
+    category: "personal",
+    description:
+      "Editor de mapas de escritorio (Tauri 2 + Rust + React 19) construido para What Worlds Remain. Permite crear y editar mapas JSON, gestionar portales, sprites y catálogos, validar integridad y exportar especificaciones listas para Godot 4.",
+    tech: ["Tauri", "Rust", "React", "TypeScript", "Vite", "Vitest"],
+    repos: [],
+  },
+  {
+    id: 27,
+    name: "Terminal Assistant",
+    folder: "terminal-assistant",
+    type: "Desktop / Dev Tool",
+    category: "personal",
+    description:
+      "Panel de escritorio ligero (estilo XAMPP) para gestionar servicios locales, puertos y consolas PowerShell: escáner y liberador de puertos ocupados, visor de logs en vivo vía WebSockets, monitoreo agrupado en paneles divididos de Windows Terminal e integración con el menú contextual de Windows.",
+    tech: ["Python", "FastAPI", "React", "Vite", "WebSockets", "WebView2"],
+    repos: [
+      {
+        label: "terminal-assistant",
+        url: "https://github.com/asanchezx96/terminal-assistant",
+      },
+    ],
+  },
+  {
+    id: 28,
+    name: "Desktop App Template",
+    folder: "desktop-app-template",
+    type: "Template / Desktop",
+    category: "personal",
+    description:
+      "Plantilla base reutilizable para crear aplicaciones de escritorio nativas (Edge WebView2 en Windows, WebKit en macOS/Linux) con frontend React + Vite + Tailwind CSS y backend local FastAPI autenticado por token, WebSockets, bandeja del sistema y recetas de empaquetado con PyInstaller e Inno Setup.",
+    tech: ["Python", "FastAPI", "React", "Vite", "Tailwind CSS", "WebView2"],
+    repos: [
+      {
+        label: "desktop-app-template",
+        url: "https://github.com/asanchezx96/desktop-app-template",
+      },
+    ],
+  },
+  {
+    id: 29,
+    name: "ArcanVS",
+    folder: "arcanvs",
+    type: "Editor / Open Source",
+    category: "personal",
+    description:
+      "Fork personalizado de Visual Studio Code (Code - OSS) adaptado como base del entorno de desarrollo Arcan.",
+    tech: ["TypeScript", "Node.js", "CSS", "HTML5"],
+    repos: [
+      {
+        label: "arcanvs",
+        url: "https://github.com/asanchezx96/arcanvs",
+      },
+    ],
+  },
+  {
+    id: 30,
+    name: "EconApp",
+    folder: "econapp",
+    type: "SaaS / Finanzas Personales",
+    category: "personal",
+    description:
+      "Aplicación web de finanzas personales que unifica cuentas, fuentes de ingreso, cronograma de pagos, proyección de flujo de efectivo, control de gastos reales, cierres de periodo y un simulador de ahorro, financiamiento y escenarios comparativos.",
+    tech: ["React", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Docker", "TanStack Query", "Vitest"],
+    repos: [],
+  },
+  {
+    id: 31,
+    name: "Entercourse",
+    folder: "entercourse",
+    type: "Plataforma LMS / Multi-tenant",
+    category: "personal",
+    description:
+      "Plataforma de cursos y capacitación multi-empresa con control de acceso RBAC (CASL), roles globales y por espacio de trabajo, gestión de instructores y solicitudes empresariales, inscripciones, almacenamiento en Cloudinary, streaming de video y documentación OpenAPI/Swagger.",
+    tech: ["React", "TypeScript", "Node.js", "Express", "Sequelize", "MySQL", "Swagger / OpenAPI"],
+    repos: [],
+  },
   /* Freelance */
+  {
+    id: 32,
+    name: "ARCANDEVS Web",
+    folder: "arcandevs-web",
+    type: "Sitio Web Corporativo",
+    category: "freelance",
+    company: "ARCANDEVS",
+    description:
+      "Sitio corporativo de ARCANDEVS enfocado en consultoría informática, desarrollo de software a medida, inteligencia artificial, sistemas web, móviles, de escritorio e infraestructura en la nube.",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion"],
+    url: "https://arcandevs.com",
+    repos: [],
+  },
   {
     id: 12,
     name: "MOVA Energía",
@@ -676,6 +822,28 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Gestión y automatización del Atlas de Riesgo a la Salud: proyectos, usuarios, roles, catálogos, especialistas y plantillas; resultados de riesgo psicosocial por proyecto; portal para que usuarios externos respondan cuestionarios y una versión sin conexión que registra cuestionarios en campo y los sincroniza al recuperar internet.",
     tech: ["React", "C#", ".NET", "SQL Server"],
+    repos: [],
+  },
+  {
+    id: 33,
+    name: "Hygienic Maps",
+    folder: "hygienic-maps",
+    type: "Sistema Web / Formularios",
+    category: "empresarial",
+    description:
+      "Plataforma web para construir y editar formularios dinámicos almacenados en JSON con catálogos reutilizables, generación de reportes, tablas interactivas (AG Grid), gráficas (Recharts / ECharts) y exportación a Excel.",
+    tech: ["React", "TypeScript", "Node.js", "Express", "Sequelize", "MySQL", "Recharts", "Tailwind CSS"],
+    repos: [],
+  },
+  {
+    id: 34,
+    name: "Axer Local Agent",
+    folder: "axer-agent",
+    type: "Agente Local / Integración",
+    category: "empresarial",
+    description:
+      "Ecosistema compuesto por un agente de escritorio y servidores WebSocket en Python que comunican aplicaciones web con servicios y bases de datos locales (incluyendo integración con Microsip) en tiempo real.",
+    tech: ["Python", "WebSockets", "SQL"],
     repos: [],
   },
 ];

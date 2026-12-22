@@ -11,13 +11,26 @@ export const UI = {
     bio: "Desarrollo software desde pequeños proyectos hasta sistemas empresariales. Me especializo en aplicaciones web full-stack y móviles híbridas.",
     statYears: "Años Exp.",
     statCompanies: "Empresas",
+    statProjects: "Proyectos",
     statTechs: "Techs",
+    sectionsLabel: "Secciones",
     tabExperience: "Experiencia",
     tabProjects: "Proyectos",
     tabStack: "Stack",
     techStack: "Tecnologías",
     links: "Repositorios y enlaces",
+    privateRepo: "Repositorio privado",
     visitSite: "Visitar sitio",
+    searchProjects: "Buscar proyecto o tecnología…",
+    openSourceOnly: "Open source",
+    allFilter: "Todos",
+    noProjectsMatch: "No hay proyectos que coincidan con el filtro.",
+    clearFilter: "Limpiar filtro",
+    filteringBy: "Filtrado por",
+    noPreview: "Sin capturas publicadas aún",
+    copyEmail: "Copiar correo",
+    copiedEmail: "¡Copiado!",
+    clickToFilter: "Clic para ver proyectos con esta tecnología",
     featured: "Principales",
     usedIn: "Proyectos donde se usa",
     workOnly: "Laboral",
@@ -41,6 +54,10 @@ export const UI = {
     closeImage: "Cerrar",
     goToImage: "Ir a la imagen",
     openImage: "Ampliar imagen",
+    currentJob: "Empleo actual",
+    notFoundTitle: "Esta página no existe",
+    notFoundText: "El enlace está incompleto o la página cambió de lugar.",
+    backHome: "Volver al portafolio",
   },
   en: {
     pageTitle: "Alexis Sánchez Vázquez — Full Stack Developer",
@@ -50,13 +67,26 @@ export const UI = {
     bio: "I build software ranging from small projects to enterprise systems, specializing in full-stack web and hybrid mobile applications.",
     statYears: "Years Exp.",
     statCompanies: "Companies",
+    statProjects: "Projects",
     statTechs: "Techs",
+    sectionsLabel: "Sections",
     tabExperience: "Experience",
     tabProjects: "Projects",
     tabStack: "Stack",
     techStack: "Tech Stack",
     links: "Sources & Links",
+    privateRepo: "Private repository",
     visitSite: "Visit site",
+    searchProjects: "Search project or tech…",
+    openSourceOnly: "Open source",
+    allFilter: "All",
+    noProjectsMatch: "No projects match this filter.",
+    clearFilter: "Clear filter",
+    filteringBy: "Filtered by",
+    noPreview: "No screenshots published yet",
+    copyEmail: "Copy email",
+    copiedEmail: "Copied!",
+    clickToFilter: "Click to see projects using this tech",
     featured: "Featured",
     usedIn: "Projects using it",
     workOnly: "Work",
@@ -80,6 +110,10 @@ export const UI = {
     closeImage: "Close",
     goToImage: "Go to image",
     openImage: "Enlarge image",
+    currentJob: "Current job",
+    notFoundTitle: "This page doesn't exist",
+    notFoundText: "The link is incomplete or the page has moved.",
+    backHome: "Back to the portfolio",
   },
 } satisfies Record<Lang, Record<string, string | string[]>>;
 
@@ -248,22 +282,70 @@ const PROJECTS_EN: Record<number, { type: string; description: string }> = {
     description:
       "Management and automation of the Health Risk Atlas: projects, users, roles, catalogs, specialists and templates; psychosocial risk results by project; a portal for external users to answer questionnaires and an offline version that records field questionnaires and syncs them once connectivity returns.",
   },
+  23: {
+    type: "Desktop / Dev Tool",
+    description:
+      "Windows system tray app (Tauri 2 + Rust + TypeScript) that tracks token usage and plan limits across Claude Code, Codex and Gemini (Antigravity) without storing passwords or sessions. Features a customizable floating widget, global quick launcher (Ctrl+Alt+P), limit alerts, categories, favorites and a VS Code extension that opens each project with its assigned account.",
+  },
+  24: {
+    type: "Mobile App / Utilities",
+    description:
+      "All-in-one Android and iOS utility app built with Flutter featuring 100% on-device processing (no accounts, servers or ads): image editor, video compressor, native PDF viewer & editor (merge, reorder, rotate, images to PDF), QR/barcode scanner & generator, document scanner and on-device OCR.",
+  },
+  25: {
+    type: "Game / Full Stack",
+    description:
+      "Full cross-platform game ecosystem (NOVATERRA): mobile client built in Godot 4, web portal in React and Vite, Express/TypeScript backend backed by MySQL, Sequelize and Redis, and a public Android APK releases repository.",
+  },
+  26: {
+    type: "Desktop / Game Tool",
+    description:
+      "Desktop map editor (Tauri 2 + Rust + React 19) built for What Worlds Remain. Manages JSON maps, portals, sprites and catalogs, validates data integrity and exports Godot 4-ready specifications.",
+  },
+  27: {
+    type: "Desktop / Dev Tool",
+    description:
+      "Lightweight desktop control panel (XAMPP-style) for managing local dev services, ports and PowerShell consoles: port scanner and killer, live WebSocket log viewer, grouped split-pane Windows Terminal monitoring and Windows context-menu integration.",
+  },
+  28: {
+    type: "Template / Desktop",
+    description:
+      "Reusable boilerplate for building native desktop apps (Edge WebView2 on Windows, WebKit on macOS/Linux) with a React + Vite + Tailwind UI and a token-authenticated local FastAPI backend, WebSockets, system tray and PyInstaller / Inno Setup packaging.",
+  },
+  29: {
+    type: "Editor / Open Source",
+    description:
+      "Custom fork of Visual Studio Code (Code - OSS) tailored as the foundation for the Arcan development environment.",
+  },
+  30: {
+    type: "SaaS / Personal Finance",
+    description:
+      "Personal finance web app unifying accounts, income sources, payment schedules, cash-flow projections, real expense tracking, period closings and an interactive savings, financing and scenario simulator.",
+  },
+  31: {
+    type: "LMS Platform / Multi-tenant",
+    description:
+      "Multi-tenant learning and training platform with CASL-powered RBAC, global and workspace roles, instructor and enterprise request workflows, enrollments, Cloudinary storage, video streaming and OpenAPI/Swagger documentation.",
+  },
+  32: {
+    type: "Corporate Website",
+    description:
+      "Corporate website for ARCANDEVS showcasing IT consulting, custom software engineering, AI solutions, web, mobile and desktop systems, and cloud infrastructure services.",
+  },
+  33: {
+    type: "Web System / Forms",
+    description:
+      "Web platform for building and editing dynamic JSON-based forms with reusable catalogs, customizable reports, interactive tables (AG Grid), charts (Recharts / ECharts) and Excel exports.",
+  },
+  34: {
+    type: "Local Agent / Integration",
+    description:
+      "Desktop agent and Python WebSocket server suite bridging web applications with local services and databases (including Microsip integration) in real time.",
+  },
 };
 
-const TESTIMONIALS_EN: Record<number, { quote: string; role: string }> = {
-  1: {
-    quote: "He delivered the site on time, bilingual and with a design that represents the company very well. Communication was clear throughout the project.",
-    role: "CEO",
-  },
-  2: {
-    quote: "Alexis understands the business before writing code. The Databoard gave us visibility into metrics we used to build by hand in Excel.",
-    role: "Operations Manager",
-  },
-  3: {
-    quote: "He led the development team with order and good documentation; the systems he built are still running in the field.",
-    role: "Project Coordinator",
-  },
-};
+/** Traducción de cada testimonio de portfolio.ts, por id. */
+const TESTIMONIALS_EN: Record<number, { quote: string; role: string }> = {};
 
 const CATEGORIES_EN: Record<string, string> = {
   personal: "Personal",

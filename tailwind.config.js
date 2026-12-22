@@ -73,8 +73,8 @@ module.exports = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
-        space: ["Space Grotesk", "sans-serif"],
+        sans: ["Atkinson Hyperlegible Next", "system-ui", "sans-serif"],
+        mono: ["Atkinson Hyperlegible Mono", "ui-monospace", "monospace"],
       },
       keyframes: {
         "accordion-down": {

@@ -1,8 +1,6 @@
 import { useRoutes, Navigate } from "react-router-dom";
-import { lazy } from "react";
 import ErrorPage from "../layout/error-page";
-
-const HomePage = lazy(() => import("@/pages/Home"));
+import HomePage from "@/pages/Home";
 
 export const AppRoutes = () =>
   useRoutes([

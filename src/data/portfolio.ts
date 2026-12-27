@@ -637,13 +637,13 @@ export const PROJECTS: ProjectItem[] = [
   /* Freelance */
   {
     id: 32,
-    name: "ARCANDEVS Web",
+    name: "ArcaDvs Web",
     folder: "arcandevs-web",
     type: "Sitio Web Corporativo",
     category: "freelance",
-    company: "ARCANDEVS",
+    company: "ArcaDvs",
     description:
-      "Sitio corporativo de ARCANDEVS enfocado en consultoría informática, desarrollo de software a medida, inteligencia artificial, sistemas web, móviles, de escritorio e infraestructura en la nube.",
+      "Sitio corporativo de ArcaDvs enfocado en consultoría informática, desarrollo de software a medida, inteligencia artificial, sistemas web, móviles, de escritorio e infraestructura en la nube.",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion"],
     url: "https://arcandevs.com",
     repos: [],

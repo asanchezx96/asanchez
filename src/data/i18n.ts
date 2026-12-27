@@ -312,7 +312,7 @@ const PROJECTS_EN: Record<number, { type: string; description: string }> = {
   32: {
     type: "Corporate Website",
     description:
-      "Corporate website for ARCANDEVS showcasing IT consulting, custom software engineering, AI solutions, web, mobile and desktop systems, and cloud infrastructure services.",
+      "Corporate website for ArcaDvs showcasing IT consulting, custom software engineering, AI solutions, web, mobile and desktop systems, and cloud infrastructure services.",
   },
   33: {
     type: "Web System / Forms",
